@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.teacherarchive.mapper.TeacherCollectionMapper">
+    <insert id="insert" parameterType="com.example.teacherarchive.entity.TeacherCollection">
+        INSERT INTO collection (user_id, teacher_id) VALUES (#{userId}, #{teacherId})
+    </insert>
+    <delete id="delete">
+        DELETE FROM collection WHERE user_id = #{userId} AND teacher_id = #{teacherId}
+    </delete>
+    <select id="findByUserIdAndTeacherId" resultType="com.example.teacherarchive.entity.TeacherCollection">
+        SELECT * FROM collection WHERE user_id = #{userId} AND teacher_id = #{teacherId}
+    </select>
+    <select id="findByUserId" resultType="com.example.teacherarchive.entity.TeacherCollection">
+        SELECT * FROM collection WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+    <select id="countByTeacherId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM collection WHERE teacher_id = #{teacherId}
+    </select>
+</mapper>

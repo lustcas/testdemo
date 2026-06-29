@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 教师档案系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="row g-0">
+        <div class="col-md-2 sidebar p-4">
+            <h2 class="text-white mb-4"><i class="fa-solid fa-shield-halved"></i> 管理后台</h2>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="index.html"><i class="fa-solid fa-chart-line"></i> 数据统计</a>
+                <a class="nav-link" href="teacher-manage.html"><i class="fa-solid fa-users"></i> 教师管理</a>
+                <a class="nav-link" href="department-manage.html"><i class="fa-solid fa-building"></i> 部门管理</a>
+                <a class="nav-link" href="title-manage.html"><i class="fa-solid fa-briefcase"></i> 职称管理</a>
+                <a class="nav-link" href="education-manage.html"><i class="fa-solid fa-graduation-cap"></i> 学历管理</a>
+                <a class="nav-link" href="user-manage.html"><i class="fa-solid fa-user"></i> 用户管理</a>
+                <a class="nav-link" href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> 退出登录</a>
+            </nav>
+        </div>
+
+        <div class="col-md-10 content-area p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>数据统计</h2>
+                <span class="text-muted">欢迎回来，管理员</span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="teacherCount">0</div>
+                        <div class="stat-label">教师总数</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="stat-value" id="deptCount">0</div>
+                        <div class="stat-label">部门数量</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div class="stat-value" id="titleCount">0</div>
+                        <div class="stat-label">职称数量</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="stat-value" id="userCount">0</div>
+                        <div class="stat-label">用户数量</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fa-solid fa-chart-pie"></i> 部门分布</h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="deptChart" style="height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4><i class="fa-solid fa-chart-bar"></i> 职称分布</h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="titleChart" style="height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h4><i class="fa-solid fa-clock"></i> 最近添加的教师</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>工号</th>
+                                <th>姓名</th>
+                                <th>部门</th>
+                                <th>职称</th>
+                                <th>添加时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTeachers">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        let deptChart = null;
+        let titleChart = null;
+        
+        function init() {
+            checkLogin();
+            loadStatistics();
+            loadRecentTeachers();
+            initCharts();
+        }
+
+        function checkLogin() {
+            const admin = JSON.parse(localStorage.getItem('admin') || 'null');
+            if (!admin) {
+                location.href = 'admin-login.html';
+            }
+        }
+
+        function loadStatistics() {
+            api.get('/api/admin/statistics').then(res => {
+                const data = res.data;
+                document.getElementById('teacherCount').textContent = data.teacherCount || 0;
+                document.getElementById('deptCount').textContent = data.departmentCount || 0;
+                document.getElementById('titleCount').textContent = data.titleCount || 0;
+                document.getElementById('userCount').textContent = data.userCount || 0;
+            }).catch(err => {
+                console.error('加载统计数据失败:', err);
+            });
+        }
+
+        function loadRecentTeachers() {
+            api.get('/api/teacher/list?limit=5').then(res => {
+                const tbody = document.getElementById('recentTeachers');
+                tbody.innerHTML = res.data.map(t => `
+                    <tr>
+                        <td>${t.teacherNo}</td>
+                        <td>${t.name}</td>
+                        <td>${t.departmentName || '-'}</td>
+                        <td>${t.titleName || '-'}</td>
+                        <td>${t.createdAt || '-'}</td>
+                    </tr>
+                `).join('');
+            });
+        }
+        
+        function initCharts() {
+            // 初始化部门分布图表
+            deptChart = echarts.init(document.getElementById('deptChart'));
+            
+            // 初始化职称分布图表
+            titleChart = echarts.init(document.getElementById('titleChart'));
+            
+            // 加载图表数据
+            loadDeptChart();
+            loadTitleChart();
+            
+            // 响应式调整
+            window.addEventListener('resize', function() {
+                deptChart.resize();
+                titleChart.resize();
+            });
+        }
+        
+        function loadDeptChart() {
+            api.get('/api/department/list').then(res => {
+                const departments = res.data;
+                api.get('/api/teacher/list').then(teacherRes => {
+                    const teachers = teacherRes.data;
+                    
+                    // 统计每个部门的教师数量
+                    const deptData = departments.map(dept => {
+                        const count = teachers.filter(t => t.departmentId === dept.id).length;
+                        return { name: dept.name, value: count };
+                    }).filter(d => d.value > 0);
+                    
+                    const option = {
+                        tooltip: {
+                            trigger: 'item',
+                            formatter: '{b}: {c}人 ({d}%)'
+                        },
+                        legend: {
+                            orient: 'vertical',
+                            left: 'left'
+                        },
+                        series: [
+                            {
+                                name: '部门分布',
+                                type: 'pie',
+                                radius: '50%',
+                                data: deptData,
+                                emphasis: {
+                                    itemStyle: {
+                                        shadowBlur: 10,
+                                        shadowOffsetX: 0,
+                                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                                    }
+                                }
+                            }
+                        ]
+                    };
+                    
+                    deptChart.setOption(option);
+                });
+            });
+        }
+        
+        function loadTitleChart() {
+            api.get('/api/title/list').then(res => {
+                const titles = res.data;
+                api.get('/api/teacher/list').then(teacherRes => {
+                    const teachers = teacherRes.data;
+                    
+                    // 统计每个职称的教师数量
+                    const titleData = titles.map(title => {
+                        const count = teachers.filter(t => t.titleId === title.id).length;
+                        return { name: title.name, value: count };
+                    }).filter(d => d.value > 0);
+                    
+                    const option = {
+                        tooltip: {
+                            trigger: 'axis',
+                            axisPointer: {
+                                type: 'shadow'
+                            }
+                        },
+                        grid: {
+                            left: '3%',
+                            right: '4%',
+                            bottom: '3%',
+                            containLabel: true
+                        },
+                        xAxis: {
+                            type: 'value'
+                        },
+                        yAxis: {
+                            type: 'category',
+                            data: titleData.map(d => d.name)
+                        },
+                        series: [
+                            {
+                                name: '教师数量',
+                                type: 'bar',
+                                data: titleData.map(d => d.value),
+                                itemStyle: {
+                                    color: {
+                                        type: 'linear',
+                                        x: 0,
+                                        y: 0,
+                                        x2: 1,
+                                        y2: 0,
+                                        colorStops: [{
+                                            offset: 0, color: '#667eea'
+                                        }, {
+                                            offset: 1, color: '#764ba2'
+                                        }]
+                                    }
+                                }
+                            }
+                        ]
+                    };
+                    
+                    titleChart.setOption(option);
+                });
+            });
+        }
+
+        function logout() {
+            api.get('/api/admin/logout').then(() => {
+                localStorage.removeItem('admin');
+                location.href = 'admin-login.html';
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>教师档案管理系统 - ER实体关系图</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            font-size: 20px;
+        }
+        .container {
+            width: fit-content;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        svg { display: block; }
+        .legend-box {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-color {
+            width: 20px; height: 14px;
+            border: 2px solid;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>教师档案管理系统 - ER实体关系图（基于数据库设计）</h1>
+    <div class="container">
+        <svg width="2000" height="1600" viewBox="0 0 2000 1600">
+            <defs>
+                <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+                </filter>
+            </defs>
+            <rect width="2000" height="1600" fill="#ffffff"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 部门 (左侧上方) -->
+            <!-- ============================================================ -->
+            <rect x="60" y="80" width="120" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="120" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">部门</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="50" cy="200" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="205" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">部门编号</tspan>（PK）</text>
+            <ellipse cx="190" cy="160" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="165" text-anchor="middle" font-size="11" fill="#166534">部门名称</text>
+            <ellipse cx="190" cy="240" rx="65" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="245" text-anchor="middle" font-size="11" fill="#166534">上级部门ID</text>
+            <ellipse cx="50" cy="280" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="284" text-anchor="middle" font-size="11" fill="#166534">排序号</text>
+            <ellipse cx="190" cy="300" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="304" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <ellipse cx="120" cy="340" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="120" y="344" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线：实体->属性 -->
+            <line x1="90" y1="120" x2="50" y2="178" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="120" x2="170" y2="140" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="120" x2="170" y2="220" stroke="#888" stroke-width="1"/>
+            <line x1="90" y1="120" x2="50" y2="258" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="120" x2="170" y2="280" stroke="#888" stroke-width="1"/>
+            <line x1="120" y1="120" x2="120" y2="322" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 职称 (左侧中上方) -->
+            <!-- ============================================================ -->
+            <rect x="60" y="420" width="120" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="120" y="446" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">职称</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="50" cy="540" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="545" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">职称编号</tspan>（PK）</text>
+            <ellipse cx="190" cy="500" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="505" text-anchor="middle" font-size="11" fill="#166534">职称名称</text>
+            <ellipse cx="190" cy="580" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="585" text-anchor="middle" font-size="11" fill="#166534">职称等级</text>
+            <ellipse cx="50" cy="620" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="624" text-anchor="middle" font-size="11" fill="#166534">排序号</text>
+            <ellipse cx="190" cy="620" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="624" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <ellipse cx="120" cy="660" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="120" y="664" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线 -->
+            <line x1="90" y1="460" x2="50" y2="518" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="460" x2="170" y2="480" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="460" x2="170" y2="560" stroke="#888" stroke-width="1"/>
+            <line x1="90" y1="460" x2="50" y2="598" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="460" x2="170" y2="600" stroke="#888" stroke-width="1"/>
+            <line x1="120" y1="460" x2="120" y2="642" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 学历 (左侧中下方) -->
+            <!-- ============================================================ -->
+            <rect x="60" y="740" width="120" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="120" y="766" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">学历</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="50" cy="860" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="865" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">学历编号</tspan>（PK）</text>
+            <ellipse cx="190" cy="820" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="825" text-anchor="middle" font-size="11" fill="#166534">学历名称</text>
+            <ellipse cx="190" cy="900" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="904" text-anchor="middle" font-size="11" fill="#166534">排序号</text>
+            <ellipse cx="50" cy="920" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="924" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <ellipse cx="120" cy="960" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="120" y="964" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线 -->
+            <line x1="90" y1="780" x2="50" y2="838" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="780" x2="170" y2="800" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="780" x2="170" y2="880" stroke="#888" stroke-width="1"/>
+            <line x1="90" y1="780" x2="50" y2="898" stroke="#888" stroke-width="1"/>
+            <line x1="120" y1="780" x2="120" y2="942" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 用户 (左侧下方) -->
+            <!-- ============================================================ -->
+            <rect x="60" y="1040" width="120" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="120" y="1066" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">用户</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="50" cy="1160" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="1165" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">用户编号</tspan>（PK）</text>
+            <ellipse cx="190" cy="1120" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="1124" text-anchor="middle" font-size="11" fill="#166534">用户名</text>
+            <ellipse cx="190" cy="1180" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="1184" text-anchor="middle" font-size="11" fill="#166534">密码</text>
+            <ellipse cx="50" cy="1220" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="1224" text-anchor="middle" font-size="11" fill="#166534">真实姓名</text>
+            <ellipse cx="190" cy="1240" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="1244" text-anchor="middle" font-size="11" fill="#166534">邮箱</text>
+            <ellipse cx="50" cy="1280" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="50" y="1284" text-anchor="middle" font-size="11" fill="#166534">手机号</text>
+            <ellipse cx="190" cy="1300" rx="50" ry="16" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="190" y="1304" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <ellipse cx="120" cy="1340" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="120" y="1344" text-anchor="middle" font-size="11" fill="#166534">创建/更新时间</text>
+            <!-- 连线 -->
+            <line x1="90" y1="1080" x2="50" y2="1138" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="1080" x2="170" y2="1102" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="1080" x2="170" y2="1162" stroke="#888" stroke-width="1"/>
+            <line x1="90" y1="1080" x2="50" y2="1202" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="1080" x2="170" y2="1222" stroke="#888" stroke-width="1"/>
+            <line x1="90" y1="1080" x2="50" y2="1262" stroke="#888" stroke-width="1"/>
+            <line x1="150" y1="1080" x2="170" y2="1282" stroke="#888" stroke-width="1"/>
+            <line x1="120" y1="1080" x2="120" y2="1322" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 管理员 (右侧上方) -->
+            <!-- ============================================================ -->
+            <rect x="1820" y="80" width="120" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1880" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">管理员</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="1810" cy="200" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1810" y="205" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">管理员编号</tspan>（PK）</text>
+            <ellipse cx="1950" cy="160" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1950" y="164" text-anchor="middle" font-size="11" fill="#166534">用户名</text>
+            <ellipse cx="1950" cy="240" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1950" y="244" text-anchor="middle" font-size="11" fill="#166534">密码</text>
+            <ellipse cx="1810" cy="280" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1810" y="284" text-anchor="middle" font-size="11" fill="#166534">真实姓名</text>
+            <ellipse cx="1950" cy="280" rx="50" ry="16" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1950" y="284" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <ellipse cx="1880" cy="320" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1880" y="324" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线 -->
+            <line x1="1850" y1="120" x2="1810" y2="178" stroke="#888" stroke-width="1"/>
+            <line x1="1910" y1="120" x2="1930" y2="142" stroke="#888" stroke-width="1"/>
+            <line x1="1910" y1="120" x2="1930" y2="222" stroke="#888" stroke-width="1"/>
+            <line x1="1850" y1="120" x2="1810" y2="258" stroke="#888" stroke-width="1"/>
+            <line x1="1910" y1="120" x2="1930" y2="262" stroke="#888" stroke-width="1"/>
+            <line x1="1880" y1="120" x2="1880" y2="302" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 教师 (中心位置，最大) -->
+            <!-- ============================================================ -->
+            <rect x="850" y="500" width="180" height="60" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="3" filter="url(#shadow)"/>
+            <text x="940" y="540" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e40af">教师</text>
+            <!-- 属性椭圆：上方 -->
+            <ellipse cx="750" cy="380" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="750" y="385" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">教师编号</tspan>（PK）</text>
+            <ellipse cx="940" cy="340" rx="55" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="940" y="345" text-anchor="middle" font-size="11" fill="#166534">工号</text>
+            <ellipse cx="1130" cy="380" rx="50" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1130" y="384" text-anchor="middle" font-size="11" fill="#166534">姓名</text>
+            <!-- 属性椭圆：左方 -->
+            <ellipse cx="670" cy="480" rx="50" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="670" y="484" text-anchor="middle" font-size="11" fill="#166534">性别</text>
+            <ellipse cx="670" cy="580" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="670" y="585" text-anchor="middle" font-size="11" fill="#166534">出生日期</text>
+            <ellipse cx="670" cy="680" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="670" y="684" text-anchor="middle" font-size="11" fill="#166534">照片URL</text>
+            <!-- 属性椭圆：右方 -->
+            <ellipse cx="1210" cy="480" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1210" y="485" text-anchor="middle" font-size="11" fill="#166534">专业</text>
+            <ellipse cx="1210" cy="580" rx="70" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1210" y="585" text-anchor="middle" font-size="11" fill="#166534">研究方向</text>
+            <ellipse cx="1210" cy="680" rx="50" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1210" y="684" text-anchor="middle" font-size="11" fill="#166534">邮箱</text>
+            <!-- 属性椭圆：下方 -->
+            <ellipse cx="750" cy="700" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="750" y="704" text-anchor="middle" font-size="11" fill="#166534">联系电话</text>
+            <ellipse cx="940" cy="740" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="940" y="745" text-anchor="middle" font-size="11" fill="#166534">联系地址</text>
+            <ellipse cx="1130" cy="700" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1130" y="704" text-anchor="middle" font-size="11" fill="#166534">入职时间</text>
+            <ellipse cx="940" cy="780" rx="50" ry="16" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="940" y="784" text-anchor="middle" font-size="11" fill="#166534">状态</text>
+            <!-- 连线：实体->属性 -->
+            <line x1="880" y1="500" x2="750" y2="402" stroke="#888" stroke-width="1"/>
+            <line x1="940" y1="500" x2="940" y2="360" stroke="#888" stroke-width="1"/>
+            <line x1="1000" y1="500" x2="1110" y2="402" stroke="#888" stroke-width="1"/>
+            <line x1="850" y1="530" x2="720" y2="462" stroke="#888" stroke-width="1"/>
+            <line x1="850" y1="550" x2="720" y2="562" stroke="#888" stroke-width="1"/>
+            <line x1="850" y1="570" x2="720" y2="662" stroke="#888" stroke-width="1"/>
+            <line x1="1030" y1="530" x2="1160" y2="462" stroke="#888" stroke-width="1"/>
+            <line x1="1030" y1="550" x2="1160" y2="562" stroke="#888" stroke-width="1"/>
+            <line x1="1030" y1="570" x2="1160" y2="662" stroke="#888" stroke-width="1"/>
+            <line x1="880" y1="560" x2="750" y2="682" stroke="#888" stroke-width="1"/>
+            <line x1="940" y1="560" x2="940" y2="722" stroke="#888" stroke-width="1"/>
+            <line x1="1000" y1="560" x2="1110" y2="682" stroke="#888" stroke-width="1"/>
+            <line x1="940" y1="560" x2="940" y2="762" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 教师课程 (右侧中上方) -->
+            <!-- ============================================================ -->
+            <rect x="1650" y="420" width="140" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1720" y="446" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">教师课程</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="1600" cy="540" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="545" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">关联编号</tspan>（PK）</text>
+            <ellipse cx="1600" cy="600" rx="70" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="605" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#f57c00;">教师ID</tspan>（FK）</text>
+            <ellipse cx="1840" cy="500" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="505" text-anchor="middle" font-size="11" fill="#166534">课程名称</text>
+            <ellipse cx="1840" cy="580" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="584" text-anchor="middle" font-size="11" fill="#166534">起始年份</text>
+            <ellipse cx="1840" cy="640" rx="55" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="644" text-anchor="middle" font-size="11" fill="#166534">结束年份</text>
+            <ellipse cx="1720" cy="680" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1720" y="684" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线 -->
+            <line x1="1680" y1="460" x2="1620" y2="518" stroke="#888" stroke-width="1"/>
+            <line x1="1680" y1="460" x2="1620" y2="580" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="460" x2="1800" y2="480" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="460" x2="1800" y2="560" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="460" x2="1800" y2="620" stroke="#888" stroke-width="1"/>
+            <line x1="1720" y1="460" x2="1720" y2="662" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 教师论文 (右侧中下方) -->
+            <!-- ============================================================ -->
+            <rect x="1650" y="740" width="140" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1720" y="766" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">教师论文</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="1600" cy="860" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="865" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">论文编号</tspan>（PK）</text>
+            <ellipse cx="1600" cy="920" rx="70" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="925" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#f57c00;">教师ID</tspan>（FK）</text>
+            <ellipse cx="1840" cy="820" rx="60" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="825" text-anchor="middle" font-size="11" fill="#166534">论文标题</text>
+            <ellipse cx="1840" cy="900" rx="65" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="905" text-anchor="middle" font-size="11" fill="#166534">期刊名称</text>
+            <ellipse cx="1600" cy="980" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="984" text-anchor="middle" font-size="11" fill="#166534">发表日期</text>
+            <ellipse cx="1840" cy="980" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="984" text-anchor="middle" font-size="11" fill="#166534">是否核心期刊</text>
+            <ellipse cx="1720" cy="1020" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1720" y="1024" text-anchor="middle" font-size="11" fill="#166534">创建时间</text>
+            <!-- 连线 -->
+            <line x1="1680" y1="780" x2="1620" y2="838" stroke="#888" stroke-width="1"/>
+            <line x1="1680" y1="780" x2="1620" y2="898" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="780" x2="1800" y2="800" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="780" x2="1800" y2="880" stroke="#888" stroke-width="1"/>
+            <line x1="1680" y1="780" x2="1620" y2="962" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="780" x2="1800" y2="962" stroke="#888" stroke-width="1"/>
+            <line x1="1720" y1="780" x2="1720" y2="1002" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- ENTITY: 收藏 (右侧下方) -->
+            <!-- ============================================================ -->
+            <rect x="1650" y="1100" width="140" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1720" y="1126" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">收藏</text>
+            <!-- 属性椭圆 -->
+            <ellipse cx="1600" cy="1220" rx="65" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="1225" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#dc2626;font-weight:bold;">收藏编号</tspan>（PK）</text>
+            <ellipse cx="1600" cy="1280" rx="70" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1600" y="1285" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#f57c00;">用户ID</tspan>（FK）</text>
+            <ellipse cx="1840" cy="1200" rx="70" ry="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1840" y="1205" text-anchor="middle" font-size="11" fill="#166534"><tspan style="fill:#f57c00;">教师ID</tspan>（FK）</text>
+            <ellipse cx="1720" cy="1320" rx="60" ry="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="1720" y="1324" text-anchor="middle" font-size="11" fill="#166534">收藏时间</text>
+            <!-- 连线 -->
+            <line x1="1680" y1="1140" x2="1620" y2="1198" stroke="#888" stroke-width="1"/>
+            <line x1="1680" y1="1140" x2="1620" y2="1260" stroke="#888" stroke-width="1"/>
+            <line x1="1760" y1="1140" x2="1800" y2="1180" stroke="#888" stroke-width="1"/>
+            <line x1="1720" y1="1140" x2="1720" y2="1302" stroke="#888" stroke-width="1"/>
+
+            <!-- ============================================================ -->
+            <!-- DIAMONDS: 关系 -->
+            <!-- ============================================================ -->
+
+            <!-- R1: 部门 1:N 属于 教师 -->
+            <polygon points="400,100 450,130 400,160 350,130" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="400" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">属于</text>
+            <text x="330" y="125" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="460" y="125" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="180" y1="100" x2="350" y2="130" stroke="#555" stroke-width="1.5"/>
+            <line x1="450" y1="130" x2="850" y2="500" stroke="#555" stroke-width="1.5"/>
+
+            <!-- R2: 部门 1:N 包含 部门 (自关联) -->
+            <polygon points="400,350 450,380 400,410 350,380" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="400" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">包含</text>
+            <text x="330" y="375" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="460" y="375" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="180" y1="100" x2="350" y2="380" stroke="#555" stroke-width="1.5"/>
+            <line x1="450" y1="380" x2="180" y2="100" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+            <!-- R3: 职称 1:N 拥有 教师 -->
+            <polygon points="400,440 450,470 400,500 350,470" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="400" y="475" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">拥有</text>
+            <text x="330" y="465" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="460" y="465" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="180" y1="440" x2="350" y2="470" stroke="#555" stroke-width="1.5"/>
+            <line x1="450" y1="470" x2="850" y2="530" stroke="#555" stroke-width="1.5"/>
+
+            <!-- R4: 学历 1:N 具有 教师 -->
+            <polygon points="400,760 450,790 400,820 350,790" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="400" y="795" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">具有</text>
+            <text x="330" y="785" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="460" y="785" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="180" y1="760" x2="350" y2="790" stroke="#555" stroke-width="1.5"/>
+            <line x1="450" y1="790" x2="850" y2="570" stroke="#555" stroke-width="1.5"/>
+
+            <!-- R5: 教师 1:N 教授 课程 -->
+            <polygon points="1400,440 1450,470 1400,500 1350,470" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1400" y="475" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">教授</text>
+            <text x="1330" y="465" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="1460" y="465" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="1030" y1="530" x2="1350" y2="470" stroke="#555" stroke-width="1.5"/>
+            <line x1="1450" y1="470" x2="1650" y2="440" stroke="#555" stroke-width="1.5"/>
+
+            <!-- R6: 教师 1:N 发表 论文 -->
+            <polygon points="1400,760 1450,790 1400,820 1350,790" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="1400" y="795" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">发表</text>
+            <text x="1330" y="785" font-size="12" font-weight="bold" fill="#dc2626">1</text>
+            <text x="1460" y="785" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <line x1="1030" y1="570" x2="1350" y2="790" stroke="#555" stroke-width="1.5"/>
+            <line x1="1450" y1="790" x2="1650" y2="760" stroke="#555" stroke-width="1.5"/>
+
+            <!-- R7: 用户 N:M 收藏 教师 (通过收藏表) -->
+            <polygon points="400,1060 450,1090 400,1120 350,1090" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+            <text x="400" y="1095" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">收藏</text>
+            <text x="330" y="1085" font-size="12" font-weight="bold" fill="#dc2626">N</text>
+            <text x="460" y="1085" font-size="12" font-weight="bold" fill="#dc2626">M</text>
+            <line x1="180" y1="1060" x2="350" y2="1090" stroke="#555" stroke-width="1.5"/>
+            <line x1="450" y1="1090" x2="850" y2="550" stroke="#555" stroke-width="1.5"/>
+            <line x1="940" y1="560" x2="940" y2="1090" stroke="#555" stroke-width="1" stroke-dasharray="5,3"/>
+            <line x1="940" y1="1090" x2="1650" y2="1120" stroke="#555" stroke-width="1.5"/>
+
+        </svg>
+
+        <div class="legend-box">
+            <div class="legend-item">
+                <span class="legend-color" style="background:#dbeafe; border-color:#2563eb; border-radius:4px;"></span>
+                <span><b>矩形</b> = 实体</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background:#fef3c7; border-color:#d97706; transform:rotate(45deg); width:16px; height:16px; margin:0 6px;"></span>
+                <span><b>菱形</b> = 关系</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background:#dcfce7; border-color:#16a34a; border-radius:50%;"></span>
+                <span><b>椭圆</b> = 属性</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#dc2626; font-weight:bold;">PK</span>
+                <span> = 主键</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#f57c00; font-weight:bold;">FK</span>
+                <span> = 外键</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#dc2626; font-weight:bold;">1 / N / M</span>
+                <span> = 联系基数</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#666;">——</span>
+                <span> = 实体-属性连线</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#555;">——</span>
+                <span> = 实体-关系连线</span>
+            </div>
+            <div class="legend-item">
+                <span style="color:#555; text-decoration:line-through;">——</span>
+                <span> = 关联表连线</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

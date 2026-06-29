@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师详情 - 教师档案系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .avatar-lg { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .info-item { margin-bottom: 15px; }
+        .info-label { font-weight: bold; color: #666; }
+        .info-value { color: #333; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-graduation-cap"></i> 教师档案系统</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">首页</a>
+                <a class="nav-link" href="teacher-list.html">教师列表</a>
+                <a class="nav-link" href="login.html">登录</a>
+                <a class="nav-link" href="admin/admin-login.html">管理后台</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>教师详情</h2>
+            </div>
+            <div class="card-body">
+                <div class="row" id="teacherDetail">
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="teacher-list.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> 返回列表</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-light py-4 mt-8">
+        <div class="container text-center text-muted">
+            <p>教师档案管理系统 © 2024</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        let departments = [];
+        let titles = [];
+        let educations = [];
+
+        function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            
+            if (!id) {
+                document.getElementById('teacherDetail').innerHTML = '<p class="text-center">参数错误</p>';
+                return;
+            }
+
+            loadFilters();
+            loadTeacherDetail(id);
+        }
+
+        function loadFilters() {
+            api.get('/api/department/list').then(res => { departments = res.data; });
+            api.get('/api/title/list').then(res => { titles = res.data; });
+            api.get('/api/education/list').then(res => { educations = res.data; });
+        }
+
+        function loadTeacherDetail(id) {
+            api.get(`/api/teacher/detail/${id}`).then(res => {
+                const t = res.data;
+                renderDetail(t);
+            }).catch(err => {
+                document.getElementById('teacherDetail').innerHTML = `<p class="text-center">${err.message}</p>`;
+            });
+        }
+
+        function renderDetail(t) {
+            const container = document.getElementById('teacherDetail');
+            container.innerHTML = `
+                <div class="col-md-3 text-center">
+                    <img src="${t.photoUrl || 'https://via.placeholder.com/150'}" class="avatar-lg mb-3">
+                    <h3>${t.name}</h3>
+                    <p class="text-muted">${t.teacherNo}</p>
+                </div>
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-venus-mars me-1"></i>性别：</span>
+                            <span class="info-value">${t.gender === 'M' ? '男' : '女'}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-calendar me-1"></i>出生日期：</span>
+                            <span class="info-value">${t.birthDate || '-'}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-building me-1"></i>所在部门：</span>
+                            <span class="info-value">${getDeptName(t.departmentId)}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-briefcase me-1"></i>职称：</span>
+                            <span class="info-value">${getTitleName(t.titleId)}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-graduation-cap me-1"></i>学历：</span>
+                            <span class="info-value">${getEducationName(t.educationId)}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-book me-1"></i>专业：</span>
+                            <span class="info-value">${t.major || '-'}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-phone me-1"></i>联系电话：</span>
+                            <span class="info-value">${t.phone || '-'}</span>
+                        </div>
+                        <div class="col-md-6 info-item">
+                            <span class="info-label"><i class="fa-solid fa-envelope me-1"></i>邮箱：</span>
+                            <span class="info-value">${t.email || '-'}</span>
+                        </div>
+                        <div class="col-md-12 info-item">
+                            <span class="info-label"><i class="fa-solid fa-map-marker-alt me-1"></i>住址：</span>
+                            <span class="info-value">${t.address || '-'}</span>
+                        </div>
+                        <div class="col-md-12 info-item">
+                            <span class="info-label"><i class="fa-solid fa-calendar-check me-1"></i>入职日期：</span>
+                            <span class="info-value">${t.hireDate || '-'}</span>
+                        </div>
+                        <div class="col-md-12 info-item">
+                            <span class="info-label"><i class="fa-solid fa-file-text me-1"></i>个人简介：</span>
+                            <p class="info-value">${t.biography || '-'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDeptName(id) {
+            const d = departments.find(x => x.id === id);
+            return d ? d.name : '-';
+        }
+
+        function getTitleName(id) {
+            const t = titles.find(x => x.id === id);
+            return t ? t.name : '-';
+        }
+
+        function getEducationName(id) {
+            const e = educations.find(x => x.id === id);
+            return e ? e.name : '-';
+        }
+
+        init();
+    </script>
+</body>
+</html>

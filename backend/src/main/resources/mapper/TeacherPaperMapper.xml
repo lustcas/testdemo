@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.teacherarchive.mapper.TeacherPaperMapper">
+    <insert id="insert" parameterType="com.example.teacherarchive.entity.TeacherPaper">
+        INSERT INTO teacher_paper (teacher_id, title, journal_name, publish_date, is_core)
+        VALUES (#{teacherId}, #{title}, #{journalName}, #{publishDate}, #{isCore})
+    </insert>
+    <delete id="deleteByTeacherId">
+        DELETE FROM teacher_paper WHERE teacher_id = #{teacherId}
+    </delete>
+    <select id="findByTeacherId" resultType="com.example.teacherarchive.entity.TeacherPaper">
+        SELECT * FROM teacher_paper WHERE teacher_id = #{teacherId} ORDER BY publish_date DESC
+    </select>
+</mapper>

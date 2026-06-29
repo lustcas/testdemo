@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.teacherarchive.mapper.TeacherMapper">
+    <insert id="insert" parameterType="com.example.teacherarchive.entity.Teacher">
+        INSERT INTO teacher (teacher_no, name, gender, birth_date, photo_url, 
+        department_id, title_id, education_id, major, research_direction, 
+        email, phone, address, entry_date, status)
+        VALUES (#{teacherNo}, #{name}, #{gender}, #{birthDate}, #{photoUrl}, 
+        #{departmentId}, #{titleId}, #{educationId}, #{major}, #{researchDirection}, 
+        #{email}, #{phone}, #{address}, #{entryDate}, #{status})
+    </insert>
+    <update id="update" parameterType="com.example.teacherarchive.entity.Teacher">
+        UPDATE teacher SET teacher_no = #{teacherNo}, name = #{name}, 
+        gender = #{gender}, birth_date = #{birthDate}, photo_url = #{photoUrl}, 
+        department_id = #{departmentId}, title_id = #{titleId}, 
+        education_id = #{educationId}, major = #{major}, 
+        research_direction = #{researchDirection}, email = #{email}, 
+        phone = #{phone}, address = #{address}, entry_date = #{entryDate}, 
+        status = #{status} WHERE id = #{id}
+    </update>
+    <update id="delete">
+        UPDATE teacher SET status = 0 WHERE id = #{id}
+    </update>
+    <select id="findById" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE id = #{id}
+    </select>
+    <select id="findByTeacherNo" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE teacher_no = #{teacherNo}
+    </select>
+    <select id="findAll" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE status = 1 ORDER BY create_time DESC
+    </select>
+    <select id="findByCondition" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE status = 1
+        <if test="departmentId != null">AND department_id = #{departmentId}</if>
+        <if test="titleId != null">AND title_id = #{titleId}</if>
+        <if test="educationId != null">AND education_id = #{educationId}</if>
+        ORDER BY create_time DESC
+    </select>
+    <select id="search" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE status = 1 AND 
+        (name LIKE CONCAT('%', #{keyword}, '%') OR teacher_no LIKE CONCAT('%', #{keyword}, '%') 
+        OR major LIKE CONCAT('%', #{keyword}, '%')) ORDER BY create_time DESC
+    </select>
+    <select id="count" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM teacher WHERE status = 1
+    </select>
+    <select id="findByDepartment" resultType="com.example.teacherarchive.entity.Teacher">
+        SELECT * FROM teacher WHERE status = 1 AND department_id = #{departmentId}
+        ORDER BY create_time DESC
+    </select>
+</mapper>

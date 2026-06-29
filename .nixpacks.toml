@@ -1,0 +1,7 @@
+[phases]
+setup = ["mkdir -p /app/backend"]
+build = ["cd backend && mvn clean package -DskipTests"]
+start = ["java -jar backend/target/teacher-archive-system-1.0.0.jar"]
+
+[variables]
+PORT = "8080"

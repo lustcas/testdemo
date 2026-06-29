@@ -1,6 +1,5 @@
 [build]
-builder = "docker"
-dockerfilePath = "Dockerfile"
+builder = "nixpacks"
 
 [deploy]
-startCommand = "java -jar teacher-archive-system-1.0.0.jar"
+startCommand = "java -jar backend/target/teacher-archive-system-1.0.0.jar"
